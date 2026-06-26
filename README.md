@@ -2,6 +2,15 @@
 
 Local-first strength tracking PWA for lifters: real top sets, e1RM, top weight charts, workout log, and backups without a server.
 
+## Screenshots
+
+![THE GYM desktop dashboard](docs/screenshots/dashboard-desktop.png)
+
+<p>
+  <img src="docs/screenshots/dashboard-mobile.png" alt="THE GYM mobile dashboard" width="280" />
+  <img src="docs/screenshots/add-workout-mobile.png" alt="THE GYM mobile workout entry" width="280" />
+</p>
+
 ## Features
 
 - Local IndexedDB storage. Your data stays in the browser.
