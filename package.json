@@ -1,0 +1,29 @@
+{
+  "name": "hecto-strength",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first open-source strength tracking PWA.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^3.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.7.2",
+    "vite": "^8.1.0",
+    "vitest": "^4.1.9"
+  }
+}
