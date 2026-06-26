@@ -29,7 +29,7 @@ export function LineMetricChart<T extends Record<string, string | number>>({
   subtitle,
   data,
   lines,
-  emptyText = 'Недостаточно данных для графика'
+  emptyText = 'Not enough data for this chart'
 }: LineMetricChartProps<T>) {
   return (
     <section className="chart-panel">
@@ -90,4 +90,3 @@ export function LineMetricChart<T extends Record<string, string | number>>({
     </section>
   );
 }
-

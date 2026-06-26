@@ -25,7 +25,7 @@ export function getTopSetByExercise(
 
   for (const exercise of exercises.filter((item) => !item.archived)) {
     const exerciseSets = sets
-      .filter((set) => set.exerciseId === exercise.id && set.status === 'Выполнено')
+      .filter((set) => set.exerciseId === exercise.id && isCompletedStatus(set.status))
       .filter((set) => workoutById.has(set.workoutId));
 
     const topSet = exerciseSets.sort(compareSetsForTop)[0];
@@ -58,7 +58,7 @@ export function getCompletedWorkoutCount(workouts: Workout[], sets: WorkoutSet[]
   const completedDates = new Set<string>();
 
   for (const set of sets) {
-    if (set.status !== 'Выполнено') {
+    if (!isCompletedStatus(set.status)) {
       continue;
     }
 
@@ -74,7 +74,7 @@ export function getCompletedWorkoutCount(workouts: Workout[], sets: WorkoutSet[]
 export function getLatestCompletedWorkoutDate(workouts: Workout[], sets: WorkoutSet[]): string | null {
   const workoutById = new Map(workouts.map((workout) => [workout.id, workout]));
   const dates = sets
-    .filter((set) => set.status === 'Выполнено')
+    .filter((set) => isCompletedStatus(set.status))
     .map((set) => workoutById.get(set.workoutId)?.date)
     .filter((date): date is string => Boolean(date));
 
@@ -94,7 +94,7 @@ export function buildExerciseHistory(
   const grouped = new Map<string, WorkoutSet[]>();
 
   for (const set of sets) {
-    if (set.exerciseId !== exerciseId || set.status !== 'Выполнено') {
+    if (set.exerciseId !== exerciseId || !isCompletedStatus(set.status)) {
       continue;
     }
 
@@ -144,7 +144,11 @@ export function buildDashboardMetrics(
 
 export function formatTopSet(set: WorkoutSet): string {
   const weight = Number.isInteger(set.weightKg) ? set.weightKg.toFixed(0) : set.weightKg.toFixed(1);
-  return `${weight} кг x ${set.reps} (${set.sets} подх.)`;
+  return `${weight} kg x ${set.reps} (${set.sets} sets)`;
+}
+
+function isCompletedStatus(status: string): boolean {
+  return status === 'Completed' || status === 'Выполнено';
 }
 
 function compareSetsForTop(a: WorkoutSet, b: WorkoutSet): number {

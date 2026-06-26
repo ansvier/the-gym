@@ -3,15 +3,15 @@ import { FormEvent, useMemo, useState } from 'react';
 import type { NewExerciseInput, NewWorkoutInput } from '../db/database';
 import type { Exercise, ExerciseCategory, SetStatus } from '../domain/types';
 
-const intensityOptions = ['Легкая', 'Средняя', 'Тяжелая', 'Разгрузка', 'Техника'];
-const statusOptions: SetStatus[] = ['Выполнено', 'План', 'Пропущено'];
-const trainingDays = ['ВЕРХ', 'НИЗ', 'Смешанная'];
-const wellnessOptions = ['Отлично', 'Нормально', 'Тяжело', 'Боль/дискомфорт', 'Недосып'];
+const intensityOptions = ['Light', 'Moderate', 'Heavy', 'Deload', 'Technique'];
+const statusOptions: SetStatus[] = ['Completed', 'Planned', 'Skipped'];
+const trainingDays = ['Upper', 'Lower', 'Mixed'];
+const wellnessOptions = ['Great', 'Normal', 'Hard', 'Pain/discomfort', 'Low sleep'];
 const categoryOptions: Array<{ value: ExerciseCategory; label: string }> = [
-  { value: 'upper', label: 'Верх' },
-  { value: 'lower', label: 'Низ' },
-  { value: 'full-body', label: 'Все тело' },
-  { value: 'accessory', label: 'Аксессуар' }
+  { value: 'upper', label: 'Upper' },
+  { value: 'lower', label: 'Lower' },
+  { value: 'full-body', label: 'Full body' },
+  { value: 'accessory', label: 'Accessory' }
 ];
 
 interface SetDraft {
@@ -101,10 +101,10 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
       });
       setRows([createSetDraft(exercises[0]?.id ?? '')]);
       setNotes('');
-      setMessage('Тренировка сохранена.');
+      setMessage('Workout saved.');
       onSaved();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Не удалось сохранить тренировку.');
+      setMessage(error instanceof Error ? error.message : 'Could not save workout.');
     } finally {
       setSaving(false);
     }
@@ -137,23 +137,23 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
     <form className="screen-stack" onSubmit={handleSubmit}>
       <section className="top-bar">
         <div>
-          <p className="eyebrow">Новая запись</p>
-          <h1>Тренировка</h1>
+          <p className="eyebrow">New entry</p>
+          <h1>Workout</h1>
         </div>
         <button className="primary-button" disabled={!canSubmit || saving} type="submit">
           <Save size={18} />
-          <span>{saving ? 'Сохраняю' : 'Сохранить'}</span>
+          <span>{saving ? 'Saving' : 'Save'}</span>
         </button>
       </section>
 
       <section className="form-panel">
         <div className="form-grid">
           <label>
-            Дата
+            Date
             <input onChange={(event) => setDate(event.target.value)} type="date" value={date} />
           </label>
           <label>
-            День
+            Day
             <select onChange={(event) => setTrainingDay(event.target.value)} value={trainingDay}>
               {trainingDays.map((option) => (
                 <option key={option}>{option}</option>
@@ -161,7 +161,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
             </select>
           </label>
           <label>
-            Самочувствие
+            Readiness
             <select onChange={(event) => setWellness(event.target.value)} value={wellness}>
               {wellnessOptions.map((option) => (
                 <option key={option}>{option}</option>
@@ -169,8 +169,8 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
             </select>
           </label>
           <label className="span-2">
-            Комментарий
-            <input onChange={(event) => setNotes(event.target.value)} placeholder="Без комментария" value={notes} />
+            Notes
+            <input onChange={(event) => setNotes(event.target.value)} placeholder="No notes" value={notes} />
           </label>
         </div>
       </section>
@@ -178,8 +178,8 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
       <section className="form-panel">
         <div className="section-heading">
           <div>
-            <h2>Упражнения</h2>
-            <p>Каждая строка может быть легкой, средней или тяжелой внутри одной тренировки.</p>
+            <h2>Exercises</h2>
+            <p>Each row can have its own intensity inside the same workout.</p>
           </div>
           <button
             className="ghost-button"
@@ -187,14 +187,14 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
             type="button"
           >
             <Plus size={17} />
-            <span>Строка</span>
+            <span>Row</span>
           </button>
         </div>
 
         <div className="inline-create">
           <input
             onChange={(event) => setNewExerciseName(event.target.value)}
-            placeholder="Новое упражнение"
+            placeholder="New exercise"
             value={newExerciseName}
           />
           <select
@@ -209,7 +209,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
           </select>
           <button className="ghost-button" onClick={handleAddExercise} type="button">
             <Plus size={17} />
-            <span>Добавить</span>
+            <span>Add</span>
           </button>
         </div>
 
@@ -217,12 +217,12 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
           {rows.map((row, index) => (
             <article className="set-editor" key={row.id}>
               <div className="set-editor__header">
-                <strong>Строка {index + 1}</strong>
+                <strong>Row {index + 1}</strong>
                 <button
-                  aria-label="Удалить строку"
+                  aria-label="Remove row"
                   className="icon-button"
                   onClick={() => removeRow(row.id)}
-                  title="Удалить строку"
+                  title="Remove row"
                   type="button"
                 >
                   <Trash2 size={17} />
@@ -230,9 +230,9 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
               </div>
               <div className="form-grid form-grid--compact">
                 <label className="span-2">
-                  Упражнение
+                  Exercise
                   <select onChange={(event) => updateRow(row.id, { exerciseId: event.target.value })} value={row.exerciseId}>
-                    {exercises.length === 0 ? <option value="">Сначала добавь упражнение</option> : null}
+                    {exercises.length === 0 ? <option value="">Add an exercise first</option> : null}
                     {exercises.map((exercise) => (
                       <option key={exercise.id} value={exercise.id}>
                         {exercise.name}
@@ -241,7 +241,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   </select>
                 </label>
                 <label>
-                  Интенсивность
+                  Intensity
                   <select onChange={(event) => updateRow(row.id, { intensity: event.target.value })} value={row.intensity}>
                     {intensityOptions.map((option) => (
                       <option key={option}>{option}</option>
@@ -249,7 +249,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   </select>
                 </label>
                 <label>
-                  Подходы
+                  Sets
                   <input
                     inputMode="decimal"
                     onChange={(event) => updateRow(row.id, { sets: event.target.value })}
@@ -257,7 +257,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   />
                 </label>
                 <label>
-                  Повторы
+                  Reps
                   <input
                     inputMode="decimal"
                     onChange={(event) => updateRow(row.id, { reps: event.target.value })}
@@ -265,7 +265,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   />
                 </label>
                 <label>
-                  Вес кг
+                  Weight kg
                   <input
                     inputMode="decimal"
                     onChange={(event) => updateRow(row.id, { weightKg: event.target.value })}
@@ -282,7 +282,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   />
                 </label>
                 <label>
-                  Статус
+                  Status
                   <select onChange={(event) => updateRow(row.id, { status: event.target.value as SetStatus })} value={row.status}>
                     {statusOptions.map((option) => (
                       <option key={option}>{option}</option>
@@ -290,15 +290,15 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                   </select>
                 </label>
                 <label className="span-2">
-                  Комментарий
+                  Notes
                   <input onChange={(event) => updateRow(row.id, { notes: event.target.value })} value={row.notes} />
                 </label>
               </div>
               <details className="advanced-fields">
-                <summary>Скорость / мощность</summary>
+                <summary>Velocity / power</summary>
                 <div className="form-grid form-grid--compact">
                   <label>
-                    Avg м/с
+                    Avg m/s
                     <input
                       inputMode="decimal"
                       onChange={(event) => updateRow(row.id, { averageVelocity: event.target.value })}
@@ -306,7 +306,7 @@ export function AddWorkout({ exercises, addWorkout, addExercise, onSaved }: AddW
                     />
                   </label>
                   <label>
-                    Peak м/с
+                    Peak m/s
                     <input
                       inputMode="decimal"
                       onChange={(event) => updateRow(row.id, { peakVelocity: event.target.value })}
@@ -345,12 +345,12 @@ function createSetDraft(exerciseId: string): SetDraft {
   return {
     id: crypto.randomUUID(),
     exerciseId,
-    intensity: 'Средняя',
+    intensity: 'Moderate',
     sets: '3',
     reps: '5',
     weightKg: '',
     rpe: '',
-    status: 'Выполнено',
+    status: 'Completed',
     notes: '',
     averageVelocity: '',
     peakVelocity: '',
@@ -367,4 +367,3 @@ function optionalNumber(value: string): number | undefined {
   const parsed = numberFromInput(value);
   return value.trim() === '' ? undefined : parsed;
 }
-

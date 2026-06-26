@@ -1,12 +1,12 @@
 export type ExerciseCategory = 'upper' | 'lower' | 'full-body' | 'accessory';
 
-export type SetStatus = 'План' | 'Выполнено' | 'Пропущено';
+export type SetStatus = 'Planned' | 'Completed' | 'Skipped';
 
-export type Intensity = 'Легкая' | 'Средняя' | 'Тяжелая' | 'Разгрузка' | 'Техника';
+export type Intensity = 'Light' | 'Moderate' | 'Heavy' | 'Deload' | 'Technique';
 
-export type Wellness = 'Отлично' | 'Нормально' | 'Тяжело' | 'Боль/дискомфорт' | 'Недосып';
+export type Wellness = 'Great' | 'Normal' | 'Hard' | 'Pain/discomfort' | 'Low sleep';
 
-export type TrainingDay = 'ВЕРХ' | 'НИЗ' | 'Смешанная';
+export type TrainingDay = 'Upper' | 'Lower' | 'Mixed';
 
 export interface Exercise {
   id: string;

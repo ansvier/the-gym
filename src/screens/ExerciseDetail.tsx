@@ -39,11 +39,11 @@ export function ExerciseDetail({ data }: ExerciseDetailProps) {
     <div className="screen-stack">
       <section className="top-bar">
         <div>
-          <p className="eyebrow">Упражнения</p>
-          <h1>{selectedExercise?.name ?? 'Аналитика'}</h1>
+          <p className="eyebrow">Exercises</p>
+          <h1>{selectedExercise?.name ?? 'Analytics'}</h1>
         </div>
         <select
-          aria-label="Выбор упражнения"
+          aria-label="Exercise selector"
           className="select-control"
           onChange={(event) => setExerciseId(event.target.value)}
           value={exerciseId}
@@ -60,52 +60,52 @@ export function ExerciseDetail({ data }: ExerciseDetailProps) {
         <MetricCard
           caption={topSet ? formatDateLong(topSet.workout.date) : selectedExercise?.name}
           icon={Trophy}
-          title="Топ подход"
+          title="Top set"
           tone="green"
-          value={topSet ? topSet.topSetLabel : 'Нет данных'}
+          value={topSet ? topSet.topSetLabel : 'No data'}
         />
         <MetricCard
-          caption="оценка по формуле Epley"
+          caption="estimated with the Epley formula"
           icon={Gauge}
-          title="Лучший e1RM"
+          title="Best e1RM"
           tone="yellow"
-          value={topSet ? `${formatMetric(topSet.e1rm)} кг` : 'Нет данных'}
+          value={topSet ? `${formatMetric(topSet.e1rm)} kg` : 'No data'}
         />
         <MetricCard
-          caption="если вводишь VBT"
+          caption="when VBT is logged"
           icon={Bolt}
           title="Peak power"
           tone="red"
-          value={bestPeakPower > 0 ? `${formatMetric(bestPeakPower, 0)} W` : 'Нет данных'}
+          value={bestPeakPower > 0 ? `${formatMetric(bestPeakPower, 0)} W` : 'No data'}
         />
         <MetricCard
-          caption="средняя скорость"
+          caption="average velocity"
           icon={Activity}
           title="Velocity"
           tone="blue"
-          value={bestVelocity > 0 ? `${formatMetric(bestVelocity, 2)} м/с` : 'Нет данных'}
+          value={bestVelocity > 0 ? `${formatMetric(bestVelocity, 2)} m/s` : 'No data'}
         />
       </section>
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'кг' }]}
+        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
         subtitle={selectedExercise?.name}
-        title="Топ веса линией"
+        title="Top weight line"
       />
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'кг' }]}
-        subtitle="Отдельно от реального топ-веса"
+        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
+        subtitle="Separate from the real top weight"
         title="e1RM"
       />
 
       <section className="content-section">
         <div className="section-heading">
           <div>
-            <h2>История подходов</h2>
-            <p>{rows.length} строк</p>
+            <h2>Set history</h2>
+            <p>{rows.length} rows</p>
           </div>
         </div>
         <div className="set-table">
@@ -133,4 +133,3 @@ export function ExerciseDetail({ data }: ExerciseDetailProps) {
     </div>
   );
 }
-

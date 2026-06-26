@@ -26,8 +26,8 @@ export function TrainingLog({ data }: TrainingLogProps) {
     <div className="screen-stack">
       <section className="top-bar">
         <div>
-          <p className="eyebrow">Журнал</p>
-          <h1>Тренировки</h1>
+          <p className="eyebrow">Log</p>
+          <h1>Workouts</h1>
         </div>
         <div className="pill">
           <CalendarDays size={16} />
@@ -36,12 +36,14 @@ export function TrainingLog({ data }: TrainingLogProps) {
       </section>
 
       {workouts.length === 0 ? (
-        <div className="empty-state">Пока нет сохраненных тренировок.</div>
+        <div className="empty-state">No saved workouts yet.</div>
       ) : (
         <section className="workout-list">
           {workouts.map((workout) => {
             const workoutSets = setsByWorkout.get(workout.id) ?? [];
-            const completedSets = workoutSets.filter((set) => set.status === 'Выполнено');
+            const completedSets = workoutSets.filter((set) =>
+              ['Completed', 'Выполнено'].includes(String(set.status))
+            );
             const topSet = [...completedSets].sort((a, b) => b.weightKg - a.weightKg || b.reps - a.reps)[0];
 
             return (
@@ -52,7 +54,7 @@ export function TrainingLog({ data }: TrainingLogProps) {
                     <h2>{workout.trainingDay}</h2>
                   </div>
                   <div className="workout-item__summary">
-                    <span>{workoutSets.length} строк</span>
+                    <span>{workoutSets.length} rows</span>
                     <strong>{topSet ? formatKg(topSet.weightKg) : '—'}</strong>
                   </div>
                 </header>
@@ -72,7 +74,7 @@ export function TrainingLog({ data }: TrainingLogProps) {
                   {workoutSets.map((set) => (
                     <div className="set-row" key={set.id}>
                       <div>
-                        <strong>{exerciseById.get(set.exerciseId)?.name ?? 'Упражнение'}</strong>
+                        <strong>{exerciseById.get(set.exerciseId)?.name ?? 'Exercise'}</strong>
                         <span>
                           {set.intensity} · {set.status}
                         </span>
@@ -95,4 +97,3 @@ export function TrainingLog({ data }: TrainingLogProps) {
     </div>
   );
 }
-

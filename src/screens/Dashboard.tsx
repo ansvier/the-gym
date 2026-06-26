@@ -39,17 +39,17 @@ export function Dashboard({ data }: DashboardProps) {
         : [],
     [data.sets, data.workouts, selectedExerciseId]
   );
-  const latestDate = metrics.latestWorkoutDate ? formatDateLong(metrics.latestWorkoutDate) : 'Пока пусто';
+  const latestDate = metrics.latestWorkoutDate ? formatDateLong(metrics.latestWorkoutDate) : 'No workouts yet';
 
   return (
     <div className="screen-stack">
       <section className="top-bar">
         <div>
-          <p className="eyebrow">Hecto Strength</p>
-          <h1>Метрики</h1>
+          <p className="eyebrow">THE GYM</p>
+          <h1>Metrics</h1>
         </div>
         <select
-          aria-label="Упражнение для графиков"
+          aria-label="Exercise for charts"
           className="select-control"
           onChange={(event) => setSelectedExerciseId(event.target.value)}
           value={selectedExerciseId}
@@ -66,50 +66,50 @@ export function Dashboard({ data }: DashboardProps) {
         <MetricCard
           caption={latestDate}
           icon={CalendarCheck}
-          title="Тренировки"
+          title="Workouts"
           tone="blue"
           value={String(metrics.completedWorkoutCount)}
         />
         <MetricCard
           caption={selectedTopSet ? formatDateLong(selectedTopSet.workout.date) : selectedExercise?.name}
           icon={Trophy}
-          title="Топ подход"
+          title="Top set"
           tone="green"
-          value={selectedTopSet ? formatTopSet(selectedTopSet.set) : 'Нет данных'}
+          value={selectedTopSet ? formatTopSet(selectedTopSet.set) : 'No data'}
         />
         <MetricCard
           caption={selectedExercise?.name}
           icon={Gauge}
-          title="Лучший e1RM"
+          title="Best e1RM"
           tone="yellow"
           value={
             selectedTopSet
-              ? `${formatMetric(metrics.bestE1rmByExercise[selectedExerciseId] ?? selectedTopSet.e1rm)} кг`
-              : 'Нет данных'
+              ? `${formatMetric(metrics.bestE1rmByExercise[selectedExerciseId] ?? selectedTopSet.e1rm)} kg`
+              : 'No data'
           }
         />
         <MetricCard
-          caption="самый тяжелый вес за тренировку"
+          caption="heaviest weight in a workout"
           icon={Activity}
           title="Top weight"
           tone="red"
-          value={history.length > 0 ? formatKg(Math.max(...history.map((point) => point.topWeightKg))) : 'Нет данных'}
+          value={history.length > 0 ? formatKg(Math.max(...history.map((point) => point.topWeightKg))) : 'No data'}
         />
       </section>
 
       <LineMetricChart
         data={history}
-        emptyText="Добавь выполненные подходы, и здесь появится линия топ-весов."
-        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'кг' }]}
+        emptyText="Add completed sets to build the top weight line."
+        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
         subtitle={selectedExercise?.name}
-        title="Топ веса по тренировкам"
+        title="Top weights by workout"
       />
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'кг' }]}
-        subtitle="Оценка силы по лучшему подходу дня"
-        title="e1RM динамика"
+        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
+        subtitle="Strength estimate from the best set of the day"
+        title="e1RM trend"
       />
 
       <TopSetsList
@@ -134,8 +134,8 @@ function TopSetsList({ activeExerciseId, exercises, topSets, onSelect }: TopSets
     <section className="content-section">
       <div className="section-heading">
         <div>
-          <h2>Пики по упражнениям</h2>
-          <p>Лучший реальный подход, а не суммарный тоннаж.</p>
+          <h2>Exercise peaks</h2>
+          <p>Your best real set, not total volume.</p>
         </div>
       </div>
       <div className="top-set-grid">
@@ -151,8 +151,8 @@ function TopSetsList({ activeExerciseId, exercises, topSets, onSelect }: TopSets
               type="button"
             >
               <span>{exercise.name}</span>
-              <strong>{item ? item.topSetLabel : 'Нет подходов'}</strong>
-              <small>{item ? `${formatMetric(item.e1rm)} кг e1RM · ${formatDateShort(item.workout.date)}` : '—'}</small>
+              <strong>{item ? item.topSetLabel : 'No sets yet'}</strong>
+              <small>{item ? `${formatMetric(item.e1rm)} kg e1RM · ${formatDateShort(item.workout.date)}` : '—'}</small>
             </button>
           );
         })}
@@ -160,4 +160,3 @@ function TopSetsList({ activeExerciseId, exercises, topSets, onSelect }: TopSets
     </section>
   );
 }
-

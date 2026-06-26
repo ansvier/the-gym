@@ -11,11 +11,11 @@ import { TrainingLog } from './screens/TrainingLog';
 type View = 'dashboard' | 'log' | 'add' | 'exercise' | 'data';
 
 const navItems: NavItem<View>[] = [
-  { id: 'dashboard', label: 'Метрики', icon: BarChart3 },
-  { id: 'log', label: 'Журнал', icon: ListChecks },
-  { id: 'add', label: 'Ввод', icon: PlusCircle },
-  { id: 'exercise', label: 'Упражнения', icon: Dumbbell },
-  { id: 'data', label: 'Данные', icon: Database }
+  { id: 'dashboard', label: 'Metrics', icon: BarChart3 },
+  { id: 'log', label: 'Log', icon: ListChecks },
+  { id: 'add', label: 'Add', icon: PlusCircle },
+  { id: 'exercise', label: 'Exercises', icon: Dumbbell },
+  { id: 'data', label: 'Data', icon: Database }
 ];
 
 export function App() {
@@ -25,7 +25,7 @@ export function App() {
   if (training.loading) {
     return (
       <main className="app-shell">
-        <div className="loading-panel">Загружаю локальную базу...</div>
+        <div className="loading-panel">Loading local database...</div>
       </main>
     );
   }

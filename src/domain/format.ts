@@ -15,12 +15,11 @@ export function formatMetric(value: number, fractionDigits = 1): string {
 }
 
 export function formatKg(value: number): string {
-  return `${formatMetric(value)} кг`;
+  return `${formatMetric(value)} kg`;
 }
 
 function formatDate(date: string, options: Intl.DateTimeFormatOptions): string {
   const [year, month, day] = date.split('-').map(Number);
   const safeDate = new Date(year, month - 1, day);
-  return new Intl.DateTimeFormat('ru-RU', options).format(safeDate).replace('.', '');
+  return new Intl.DateTimeFormat('en-US', options).format(safeDate);
 }
-

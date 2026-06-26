@@ -30,13 +30,13 @@ export interface NewExerciseInput {
   category: Exercise['category'];
 }
 
-class HectoDatabase extends Dexie {
+class GymDatabase extends Dexie {
   exercises!: Table<Exercise, string>;
   workouts!: Table<Workout, string>;
   workoutSets!: Table<WorkoutSet, string>;
 
   constructor() {
-    super('hecto-strength');
+    super('the-gym');
     this.version(1).stores({
       exercises: 'id, name, category, archived',
       workouts: 'id, date, trainingDay, createdAt',
@@ -45,7 +45,7 @@ class HectoDatabase extends Dexie {
   }
 }
 
-export const db = new HectoDatabase();
+export const db = new GymDatabase();
 
 let seedPromise: Promise<void> | null = null;
 
@@ -187,11 +187,11 @@ function slugify(value: string): string {
 }
 
 function getInitialized(): boolean {
-  return typeof localStorage !== 'undefined' && localStorage.getItem('hecto-strength-initialized') === 'true';
+  return typeof localStorage !== 'undefined' && localStorage.getItem('the-gym-initialized') === 'true';
 }
 
 function setInitialized(): void {
   if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('hecto-strength-initialized', 'true');
+    localStorage.setItem('the-gym-initialized', 'true');
   }
 }

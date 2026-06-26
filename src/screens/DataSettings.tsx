@@ -21,13 +21,13 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
   const [message, setMessage] = useState<string | null>(null);
 
   function exportJson() {
-    downloadTextFile(`hecto-backup-${today()}.json`, serializeBackup(data), 'application/json');
-    setMessage('JSON backup подготовлен.');
+    downloadTextFile(`the-gym-backup-${today()}.json`, serializeBackup(data), 'application/json');
+    setMessage('JSON backup is ready.');
   }
 
   function exportCsv() {
-    downloadTextFile(`hecto-sets-${today()}.csv`, exportSetsCsv(data), 'text/csv;charset=utf-8');
-    setMessage('CSV файл подготовлен.');
+    downloadTextFile(`the-gym-sets-${today()}.csv`, exportSetsCsv(data), 'text/csv;charset=utf-8');
+    setMessage('CSV file is ready.');
   }
 
   async function handleImport(event: ChangeEvent<HTMLInputElement>) {
@@ -40,38 +40,38 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
       const raw = await file.text();
       const parsed = file.name.endsWith('.json') || raw.trim().startsWith('{') ? parseBackup(raw) : parseSetsCsv(raw);
       await replaceAll(parsed);
-      setMessage(`Импортировано: ${parsed.workouts.length} тренировок, ${parsed.sets.length} строк.`);
+      setMessage(`Imported ${parsed.workouts.length} workouts and ${parsed.sets.length} rows.`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Не удалось импортировать файл.');
+      setMessage(error instanceof Error ? error.message : 'Could not import this file.');
     } finally {
       event.target.value = '';
     }
   }
 
   async function handleClear() {
-    if (!window.confirm('Очистить все локальные данные?')) {
+    if (!window.confirm('Clear all local data?')) {
       return;
     }
 
     await resetAll();
-    setMessage('Локальные данные очищены.');
+    setMessage('Local data cleared.');
   }
 
   async function handleDemo() {
     await seedDemo();
-    setMessage('Демо-данные восстановлены.');
+    setMessage('Demo data restored.');
   }
 
   return (
     <div className="screen-stack">
       <section className="top-bar">
         <div>
-          <p className="eyebrow">Локальная база</p>
-          <h1>Данные</h1>
+          <p className="eyebrow">Local database</p>
+          <h1>Data</h1>
         </div>
         <div className="pill">
           <Database size={16} />
-          <span>{data.sets.length} строк</span>
+          <span>{data.sets.length} rows</span>
         </div>
       </section>
 
@@ -81,9 +81,9 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
             <Database size={19} />
           </div>
           <div>
-            <p className="metric-card__title">Упражнения</p>
+            <p className="metric-card__title">Exercises</p>
             <strong>{data.exercises.length}</strong>
-            <span>локально</span>
+            <span>local</span>
           </div>
         </article>
         <article className="metric-card metric-card--green">
@@ -91,9 +91,9 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
             <Database size={19} />
           </div>
           <div>
-            <p className="metric-card__title">Тренировки</p>
+            <p className="metric-card__title">Workouts</p>
             <strong>{data.workouts.length}</strong>
-            <span>в IndexedDB</span>
+            <span>in IndexedDB</span>
           </div>
         </article>
       </section>
@@ -101,8 +101,8 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
       <section className="content-section">
         <div className="section-heading">
           <div>
-            <h2>Импорт / экспорт</h2>
-            <p>JSON для полного backup, CSV для таблиц.</p>
+            <h2>Import / export</h2>
+            <p>JSON for a full backup, CSV for spreadsheets.</p>
           </div>
         </div>
         <div className="action-grid">
@@ -116,7 +116,7 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
           </button>
           <button className="ghost-button" onClick={() => fileInputRef.current?.click()} type="button">
             <Upload size={18} />
-            <span>Импорт</span>
+            <span>Import</span>
           </button>
           <input
             accept=".json,.csv,text/csv,application/json"
@@ -131,18 +131,18 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
       <section className="content-section">
         <div className="section-heading">
           <div>
-            <h2>Сброс</h2>
-            <p>Работает только с данными в этом браузере.</p>
+            <h2>Reset</h2>
+            <p>This only affects data in this browser.</p>
           </div>
         </div>
         <div className="action-grid">
           <button className="ghost-button" onClick={handleDemo} type="button">
             <RotateCcw size={18} />
-            <span>Демо</span>
+            <span>Demo</span>
           </button>
           <button className="danger-button" onClick={handleClear} type="button">
             <Trash2 size={18} />
-            <span>Очистить</span>
+            <span>Clear</span>
           </button>
         </div>
       </section>
@@ -155,4 +155,3 @@ export function DataSettings({ data, replaceAll, resetAll, seedDemo }: DataSetti
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
-

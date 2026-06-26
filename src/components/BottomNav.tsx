@@ -14,7 +14,7 @@ interface BottomNavProps<T extends string> {
 
 export function BottomNav<T extends string>({ activeView, items, onChange }: BottomNavProps<T>) {
   return (
-    <nav className="bottom-nav" aria-label="Основная навигация">
+    <nav className="bottom-nav" aria-label="Primary navigation">
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = item.id === activeView;
@@ -36,4 +36,3 @@ export function BottomNav<T extends string>({ activeView, items, onChange }: Bot
     </nav>
   );
 }
-

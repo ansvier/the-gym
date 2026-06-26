@@ -63,14 +63,14 @@ export function parseBackup(raw: string): TrainingData {
     !Array.isArray(data.workouts) ||
     !Array.isArray(data.sets)
   ) {
-    throw new Error('Файл не похож на backup Hecto Strength');
+    throw new Error('This file does not look like a THE GYM backup.');
   }
 
-  return {
+  return normalizeTrainingData({
     exercises: data.exercises as TrainingData['exercises'],
     workouts: data.workouts as TrainingData['workouts'],
     sets: data.sets as TrainingData['sets']
-  };
+  });
 }
 
 export function exportSetsCsv(data: TrainingData): string {
@@ -115,7 +115,7 @@ export function parseSetsCsv(raw: string): TrainingData {
   const [headerRow, ...dataRows] = parseCsv(raw).filter((row) => row.some((cell) => cell.trim() !== ''));
 
   if (!headerRow) {
-    throw new Error('CSV должен быть экспортом Hecto Strength');
+    throw new Error('CSV must be a THE GYM export.');
   }
 
   const normalizedRows =
@@ -128,7 +128,7 @@ export function parseSetsCsv(raw: string): TrainingData {
         : null;
 
   if (!normalizedRows) {
-    throw new Error('CSV должен быть экспортом Hecto Strength или листом старой таблицы');
+    throw new Error('CSV must be a THE GYM export or the legacy training sheet.');
   }
 
   return parseNormalizedRows(normalizedRows);
@@ -166,14 +166,21 @@ function parseNormalizedRows(dataRows: CsvRow[]): TrainingData {
     const workoutKey = `${date}-${values.training_day}`;
     const workout =
       workoutsByKey.get(workoutKey) ??
-      createWorkout(`workout-${slugify(workoutKey, String(index))}`, date, values.training_day, values.wellness, values.workout_notes, now);
+      createWorkout(
+        `workout-${slugify(workoutKey, String(index))}`,
+        date,
+        normalizeTrainingDay(values.training_day),
+        normalizeWellness(values.wellness),
+        values.workout_notes,
+        now
+      );
     workoutsByKey.set(workoutKey, workout);
 
     sets.push({
       id: `set-${slugify(`${workout.id}-${exercise.id}-${index}`, String(index))}`,
       workoutId: workout.id,
       exerciseId: exercise.id,
-      intensity: values.intensity || 'Средняя',
+      intensity: normalizeIntensity(values.intensity),
       sets: numberOrZero(values.sets),
       reps: numberOrZero(values.reps),
       weightKg: numberOrZero(values.weight_kg),
@@ -302,11 +309,65 @@ function optionalNumber(value: string): number | undefined {
 }
 
 function normalizeStatus(value: string): SetStatus {
-  if (value === 'План' || value === 'Пропущено') {
-    return value;
+  if (value === 'Planned' || value === 'План') {
+    return 'Planned';
   }
 
-  return 'Выполнено';
+  if (value === 'Skipped' || value === 'Пропущено') {
+    return 'Skipped';
+  }
+
+  return 'Completed';
+}
+
+function normalizeIntensity(value: string): string {
+  const map: Record<string, string> = {
+    Легкая: 'Light',
+    Средняя: 'Moderate',
+    Тяжелая: 'Heavy',
+    Разгрузка: 'Deload',
+    Техника: 'Technique'
+  };
+
+  return (map[value] ?? value) || 'Moderate';
+}
+
+function normalizeTrainingDay(value: string): string {
+  const map: Record<string, string> = {
+    ВЕРХ: 'Upper',
+    НИЗ: 'Lower',
+    Смешанная: 'Mixed'
+  };
+
+  return (map[value] ?? value) || 'Mixed';
+}
+
+function normalizeWellness(value: string): string {
+  const map: Record<string, string> = {
+    Отлично: 'Great',
+    Нормально: 'Normal',
+    Тяжело: 'Hard',
+    'Боль/дискомфорт': 'Pain/discomfort',
+    Недосып: 'Low sleep'
+  };
+
+  return (map[value] ?? value) || 'Normal';
+}
+
+function normalizeTrainingData(data: TrainingData): TrainingData {
+  return {
+    exercises: data.exercises,
+    workouts: data.workouts.map((workout) => ({
+      ...workout,
+      trainingDay: normalizeTrainingDay(workout.trainingDay),
+      wellness: normalizeWellness(workout.wellness)
+    })),
+    sets: data.sets.map((set) => ({
+      ...set,
+      intensity: normalizeIntensity(set.intensity),
+      status: normalizeStatus(set.status)
+    }))
+  };
 }
 
 function normalizeSheetRow(headerRow: string[], row: string[]): CsvRow {

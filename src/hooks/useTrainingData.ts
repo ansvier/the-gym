@@ -43,7 +43,7 @@ export function useTrainingData() {
         }
       } catch (err) {
         if (mounted) {
-          setError(err instanceof Error ? err.message : 'Не удалось загрузить данные');
+          setError(err instanceof Error ? err.message : 'Could not load local data.');
         }
       } finally {
         if (mounted) {

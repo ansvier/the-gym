@@ -9,16 +9,16 @@ import {
 import type { Exercise, Workout, WorkoutSet } from './types';
 
 const exercises: Exercise[] = [
-  { id: 'bench', name: 'Жим лёжа', category: 'upper', archived: false },
-  { id: 'squat', name: 'Присед', category: 'lower', archived: false }
+  { id: 'bench', name: 'Bench Press', category: 'upper', archived: false },
+  { id: 'squat', name: 'Squat', category: 'lower', archived: false }
 ];
 
 const workouts: Workout[] = [
   {
     id: 'w1',
     date: '2026-06-16',
-    trainingDay: 'ВЕРХ',
-    wellness: 'Нормально',
+    trainingDay: 'Upper',
+    wellness: 'Normal',
     notes: '',
     createdAt: '2026-06-16T09:00:00.000Z',
     updatedAt: '2026-06-16T09:00:00.000Z'
@@ -26,8 +26,8 @@ const workouts: Workout[] = [
   {
     id: 'w2',
     date: '2026-06-18',
-    trainingDay: 'НИЗ',
-    wellness: 'Нормально',
+    trainingDay: 'Lower',
+    wellness: 'Normal',
     notes: '',
     createdAt: '2026-06-18T09:00:00.000Z',
     updatedAt: '2026-06-18T09:00:00.000Z'
@@ -39,12 +39,12 @@ const sets: WorkoutSet[] = [
     id: 's1',
     workoutId: 'w1',
     exerciseId: 'bench',
-    intensity: 'Тяжелая',
+    intensity: 'Heavy',
     sets: 3,
     reps: 2,
     weightKg: 105,
     rpe: 9,
-    status: 'Выполнено',
+    status: 'Completed',
     notes: '',
     createdAt: '2026-06-16T09:10:00.000Z'
   },
@@ -52,12 +52,12 @@ const sets: WorkoutSet[] = [
     id: 's2',
     workoutId: 'w1',
     exerciseId: 'bench',
-    intensity: 'Легкая',
+    intensity: 'Light',
     sets: 2,
     reps: 4,
     weightKg: 90,
     rpe: 7,
-    status: 'Выполнено',
+    status: 'Completed',
     notes: '',
     createdAt: '2026-06-16T09:20:00.000Z'
   },
@@ -65,12 +65,12 @@ const sets: WorkoutSet[] = [
     id: 's3',
     workoutId: 'w2',
     exerciseId: 'squat',
-    intensity: 'Тяжелая',
+    intensity: 'Heavy',
     sets: 1,
     reps: 2,
     weightKg: 120,
     rpe: 8,
-    status: 'Выполнено',
+    status: 'Completed',
     notes: '',
     createdAt: '2026-06-18T09:10:00.000Z'
   },
@@ -78,12 +78,12 @@ const sets: WorkoutSet[] = [
     id: 's4',
     workoutId: 'w2',
     exerciseId: 'squat',
-    intensity: 'Тяжелая',
+    intensity: 'Heavy',
     sets: 3,
     reps: 2,
     weightKg: 125,
     rpe: 9,
-    status: 'Выполнено',
+    status: 'Completed',
     notes: '',
     createdAt: '2026-06-18T09:20:00.000Z'
   },
@@ -91,12 +91,12 @@ const sets: WorkoutSet[] = [
     id: 's5',
     workoutId: 'w2',
     exerciseId: 'bench',
-    intensity: 'Средняя',
+    intensity: 'Moderate',
     sets: 2,
     reps: 5,
     weightKg: 105,
     rpe: 8,
-    status: 'Выполнено',
+    status: 'Completed',
     notes: 'Same weight, more reps should win tie',
     createdAt: '2026-06-18T09:40:00.000Z'
   },
@@ -104,12 +104,12 @@ const sets: WorkoutSet[] = [
     id: 's6',
     workoutId: 'w2',
     exerciseId: 'bench',
-    intensity: 'Средняя',
+    intensity: 'Moderate',
     sets: 2,
     reps: 3,
     weightKg: 110,
     rpe: 8,
-    status: 'План',
+    status: 'Planned',
     notes: 'Planned rows are excluded',
     createdAt: '2026-06-18T09:45:00.000Z'
   }
@@ -147,8 +147,8 @@ describe('strength metrics', () => {
 
     expect(dashboard.completedWorkoutCount).toBe(2);
     expect(dashboard.latestWorkoutDate).toBe('2026-06-18');
-    expect(dashboard.topSets.map((item) => item.exercise.name)).toEqual(['Жим лёжа', 'Присед']);
-    expect(dashboard.topSets[0].topSetLabel).toBe('105 кг x 5 (2 подх.)');
+    expect(dashboard.topSets.map((item) => item.exercise.name)).toEqual(['Bench Press', 'Squat']);
+    expect(dashboard.topSets[0].topSetLabel).toBe('105 kg x 5 (2 sets)');
     expect(dashboard.bestE1rmByExercise.bench).toBe(122.5);
   });
 });
