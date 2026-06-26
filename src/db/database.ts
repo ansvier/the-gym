@@ -181,8 +181,7 @@ function createId(prefix: string): string {
 function slugify(value: string): string {
   return value
     .toLowerCase()
-    .replaceAll('ё', 'е')
-    .replace(/[^a-zа-я0-9]+/gi, '-')
+    .replace(/[^a-z0-9]+/gi, '-')
     .replace(/^-+|-+$/g, '');
 }
 

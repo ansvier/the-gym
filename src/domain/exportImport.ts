@@ -21,24 +21,6 @@ const CSV_HEADERS = [
   'tpv_seconds'
 ] as const;
 
-const SHEET_HEADERS = [
-  'Дата',
-  'Неделя',
-  'День',
-  'Упражнение',
-  'Интенсивность',
-  'Подходы',
-  'Повторы',
-  'Вес кг',
-  'Объем кг',
-  'RPE',
-  'Статус',
-  'Самочувствие',
-  'Комментарий',
-  'e1RM',
-  'Месяц'
-] as const;
-
 type CsvRow = Record<(typeof CSV_HEADERS)[number], string>;
 
 export function serializeBackup(data: TrainingData): string {
@@ -118,18 +100,13 @@ export function parseSetsCsv(raw: string): TrainingData {
     throw new Error('CSV must be a THE GYM export.');
   }
 
-  const normalizedRows =
-    headerRow.join(',') === CSV_HEADERS.join(',')
-      ? dataRows.map((row) =>
-          Object.fromEntries(CSV_HEADERS.map((header, columnIndex) => [header, row[columnIndex] ?? ''])) as CsvRow
-        )
-      : isSheetHeader(headerRow)
-        ? dataRows.map((row) => normalizeSheetRow(headerRow, row))
-        : null;
-
-  if (!normalizedRows) {
-    throw new Error('CSV must be a THE GYM export or the legacy training sheet.');
+  if (headerRow.join(',') !== CSV_HEADERS.join(',')) {
+    throw new Error('CSV must be a THE GYM export.');
   }
+
+  const normalizedRows = dataRows.map((row) =>
+    Object.fromEntries(CSV_HEADERS.map((header, columnIndex) => [header, row[columnIndex] ?? ''])) as CsvRow
+  );
 
   return parseNormalizedRows(normalizedRows);
 }
@@ -289,8 +266,7 @@ function parseCsv(raw: string): string[][] {
 function slugify(value: string, fallback: string): string {
   const slug = value
     .toLowerCase()
-    .replaceAll('ё', 'е')
-    .replace(/[^a-zа-я0-9]+/gi, '-')
+    .replace(/[^a-z0-9]+/gi, '-')
     .replace(/^-+|-+$/g, '');
 
   return slug || fallback;
@@ -309,11 +285,11 @@ function optionalNumber(value: string): number | undefined {
 }
 
 function normalizeStatus(value: string): SetStatus {
-  if (value === 'Planned' || value === 'План') {
+  if (value === 'Planned') {
     return 'Planned';
   }
 
-  if (value === 'Skipped' || value === 'Пропущено') {
+  if (value === 'Skipped') {
     return 'Skipped';
   }
 
@@ -321,37 +297,15 @@ function normalizeStatus(value: string): SetStatus {
 }
 
 function normalizeIntensity(value: string): string {
-  const map: Record<string, string> = {
-    Легкая: 'Light',
-    Средняя: 'Moderate',
-    Тяжелая: 'Heavy',
-    Разгрузка: 'Deload',
-    Техника: 'Technique'
-  };
-
-  return (map[value] ?? value) || 'Moderate';
+  return value || 'Moderate';
 }
 
 function normalizeTrainingDay(value: string): string {
-  const map: Record<string, string> = {
-    ВЕРХ: 'Upper',
-    НИЗ: 'Lower',
-    Смешанная: 'Mixed'
-  };
-
-  return (map[value] ?? value) || 'Mixed';
+  return value || 'Mixed';
 }
 
 function normalizeWellness(value: string): string {
-  const map: Record<string, string> = {
-    Отлично: 'Great',
-    Нормально: 'Normal',
-    Тяжело: 'Hard',
-    'Боль/дискомфорт': 'Pain/discomfort',
-    Недосып: 'Low sleep'
-  };
-
-  return (map[value] ?? value) || 'Normal';
+  return value || 'Normal';
 }
 
 function normalizeTrainingData(data: TrainingData): TrainingData {
@@ -368,37 +322,6 @@ function normalizeTrainingData(data: TrainingData): TrainingData {
       status: normalizeStatus(set.status)
     }))
   };
-}
-
-function normalizeSheetRow(headerRow: string[], row: string[]): CsvRow {
-  const values = Object.fromEntries(headerRow.map((header, columnIndex) => [header, row[columnIndex] ?? '']));
-
-  return {
-    workout_date: values['Дата'] ?? '',
-    training_day: values['День'] ?? '',
-    wellness: values['Самочувствие'] ?? '',
-    workout_notes: values['Комментарий'] ?? '',
-    exercise: values['Упражнение'] ?? '',
-    intensity: values['Интенсивность'] ?? '',
-    sets: values['Подходы'] ?? '',
-    reps: values['Повторы'] ?? '',
-    weight_kg: values['Вес кг'] ?? '',
-    rpe: values.RPE ?? '',
-    status: values['Статус'] ?? '',
-    set_notes: values['Комментарий'] ?? '',
-    average_velocity: '',
-    peak_velocity: '',
-    rom_cm: '',
-    average_power: '',
-    peak_power: '',
-    tpv_seconds: ''
-  };
-}
-
-function isSheetHeader(headerRow: string[]): boolean {
-  return ['Дата', 'День', 'Упражнение', 'Подходы', 'Повторы', 'Вес кг'].every((header) =>
-    headerRow.includes(header)
-  );
 }
 
 function normalizeDate(value: string): string {

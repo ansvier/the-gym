@@ -68,20 +68,4 @@ describe('training data import and export', () => {
     expect(parsed.sets[0].averageVelocity).toBe(0.72);
   });
 
-  it('parses the original Russian sheet CSV shape', () => {
-    const csv = [
-      'Дата,Неделя,День,Упражнение,Интенсивность,Подходы,Повторы,Вес кг,Объем кг,RPE,Статус,Самочувствие,Комментарий,e1RM,Месяц',
-      '25.06.2026,26,ВЕРХ,Жим лёжа,Тяжелая,3,3,100,900,9.5,Выполнено,Нормально,Top day,110,июнь'
-    ].join('\n');
-    const parsed = parseSetsCsv(csv);
-
-    expect(parsed.exercises[0].name).toBe('Жим лёжа');
-    expect(parsed.workouts[0].date).toBe('2026-06-25');
-    expect(parsed.workouts[0].trainingDay).toBe('Upper');
-    expect(parsed.workouts[0].wellness).toBe('Normal');
-    expect(parsed.sets[0].intensity).toBe('Heavy');
-    expect(parsed.sets[0].status).toBe('Completed');
-    expect(parsed.sets[0].weightKg).toBe(100);
-    expect(parsed.sets[0].notes).toBe('Top day');
-  });
 });

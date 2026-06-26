@@ -41,9 +41,7 @@ export function TrainingLog({ data }: TrainingLogProps) {
         <section className="workout-list">
           {workouts.map((workout) => {
             const workoutSets = setsByWorkout.get(workout.id) ?? [];
-            const completedSets = workoutSets.filter((set) =>
-              ['Completed', 'Выполнено'].includes(String(set.status))
-            );
+            const completedSets = workoutSets.filter((set) => set.status === 'Completed');
             const topSet = [...completedSets].sort((a, b) => b.weightKg - a.weightKg || b.reps - a.reps)[0];
 
             return (

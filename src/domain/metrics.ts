@@ -148,7 +148,7 @@ export function formatTopSet(set: WorkoutSet): string {
 }
 
 function isCompletedStatus(status: string): boolean {
-  return status === 'Completed' || status === 'Выполнено';
+  return status === 'Completed';
 }
 
 function compareSetsForTop(a: WorkoutSet, b: WorkoutSet): number {

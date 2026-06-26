@@ -10,7 +10,7 @@ Local-first strength tracking PWA for lifters: real top sets, e1RM, top weight c
 - Workout log where one date counts as one workout even when the day has different set intensities.
 - Workout entry with multiple set rows and optional VBT fields.
 - Custom exercise creation.
-- JSON backup, CSV export, and legacy Google Sheet CSV import.
+- JSON backup and CSV import/export.
 - PWA manifest and service worker for an offline app shell.
 
 ## Run Locally
@@ -30,17 +30,10 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-## Legacy Sheet Import
+## Spreadsheet Import
 
-The app can import CSV files exported from the original Google Sheet. The supported legacy header row is:
-
-```text
-Дата, Неделя, День, Упражнение, Интенсивность, Подходы, Повторы, Вес кг, Объем кг, RPE, Статус, Самочувствие, Комментарий, e1RM, Месяц
-```
-
-Imported legacy values are normalized into English workout fields where possible.
+The app can import CSV files exported from THE GYM. Use the CSV export as the spreadsheet template.
 
 ## Next Steps
 
 Likely roadmap: accounts and sync, coach roles, Telegram Mini App shell, and VBT device imports.
-
