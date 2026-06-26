@@ -43,29 +43,29 @@ export function LineMetricChart<T extends Record<string, string | number>>({
         <div className="chart-frame">
           <ResponsiveContainer height={270} width="100%">
             <LineChart data={data} margin={{ top: 12, right: 12, bottom: 0, left: -16 }}>
-              <CartesianGrid stroke="rgba(255,255,255,0.07)" vertical={false} />
+              <CartesianGrid stroke="rgba(23,17,15,0.16)" vertical={false} />
               <XAxis
                 axisLine={false}
                 dataKey="dateLabel"
                 minTickGap={18}
-                tick={{ fill: '#9ca6b6', fontSize: 12 }}
+                tick={{ fill: '#5b4a3c', fontSize: 12, fontWeight: 800 }}
                 tickLine={false}
               />
-              <YAxis axisLine={false} tick={{ fill: '#9ca6b6', fontSize: 12 }} tickLine={false} />
+              <YAxis axisLine={false} tick={{ fill: '#5b4a3c', fontSize: 12, fontWeight: 800 }} tickLine={false} />
               <Tooltip
                 contentStyle={{
-                  background: '#161b22',
-                  border: '1px solid #2a3341',
+                  background: '#14100e',
+                  border: '2px solid #2a1c17',
                   borderRadius: 8,
-                  color: '#f6f8fb'
+                  color: '#fbf4d9'
                 }}
                 formatter={(value, name) => {
                   const line = lines.find((item) => item.label === name);
                   return [`${value}${line?.unit ? ` ${line.unit}` : ''}`, name];
                 }}
-                labelStyle={{ color: '#c6cfdb' }}
+                labelStyle={{ color: '#f8c66a', fontWeight: 900 }}
               />
-              <Legend iconType="plainline" wrapperStyle={{ color: '#c6cfdb', fontSize: 12 }} />
+              <Legend iconType="plainline" wrapperStyle={{ color: '#2a1c17', fontSize: 12, fontWeight: 900 }} />
               {lines.map((line) => (
                 <Line
                   activeDot={{ r: 5, strokeWidth: 0 }}

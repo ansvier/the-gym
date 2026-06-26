@@ -89,14 +89,14 @@ export function ExerciseDetail({ data }: ExerciseDetailProps) {
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
+        lines={[{ color: '#ed744f', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
         subtitle={selectedExercise?.name}
         title="Top weight line"
       />
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
+        lines={[{ color: '#f04f65', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
         subtitle="Separate from the real top weight"
         title="e1RM"
       />

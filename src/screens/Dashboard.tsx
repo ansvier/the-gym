@@ -100,14 +100,14 @@ export function Dashboard({ data }: DashboardProps) {
       <LineMetricChart
         data={history}
         emptyText="Add completed sets to build the top weight line."
-        lines={[{ color: '#46c7ee', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
+        lines={[{ color: '#ed744f', dataKey: 'topWeightKg', label: 'Top weight', unit: 'kg' }]}
         subtitle={selectedExercise?.name}
         title="Top weights by workout"
       />
 
       <LineMetricChart
         data={history}
-        lines={[{ color: '#f2c14e', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
+        lines={[{ color: '#f04f65', dataKey: 'bestE1rm', label: 'e1RM', unit: 'kg' }]}
         subtitle="Strength estimate from the best set of the day"
         title="e1RM trend"
       />
